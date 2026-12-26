@@ -1,0 +1,24 @@
+[
+  {
+    "post_title": "Acme Retail Group",
+    "discovered": "2026-11-12 08:00:00",
+    "description": "Acme Retail Group operates retail and e-commerce stores in Hong Kong. Customer names, phone numbers and invoices are claimed. Status: Not paid.",
+    "link": "",
+    "magnet": "None",
+    "screen": "",
+    "private": "False",
+    "misp_uuid": "example-uuid-acme",
+    "group_name": "TestLeaks"
+  },
+  {
+    "post_title": "Sino Example Securities",
+    "discovered": "2026-11-13 10:30:00",
+    "description": "Sino Example Securities is a Hong Kong-based securities and investment firm. Client records are claimed.",
+    "link": "",
+    "magnet": "None",
+    "screen": "",
+    "private": "False",
+    "misp_uuid": "example-uuid-sino",
+    "group_name": "DemoCrew"
+  }
+]

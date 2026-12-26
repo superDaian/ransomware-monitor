@@ -1,0 +1,70 @@
+{
+  "cache": {
+    "ttl_seconds": 1800,
+    "note": "同一窗口复跑在 TTL 内直接复用本地“成功且校验通过”的响应；失败/不完整响应（stale）永不作为缓存，下次必须重抓"
+  },
+  "ransomware_live": {
+    "base": "https://api.ransomware.live/v2",
+    "endpoints": {
+      "country": "/countryvictims/{cc}",
+      "month": "/victims/{year}/{month}",
+      "recent": "/recentvictims",
+      "groups": "/groups",
+      "groupvictims": "/groupvictims/{group}"
+    },
+    "min_gap_seconds": 65,
+    "penalty_seconds": 65,
+    "timeout": 90
+  },
+  "ransomlook": {
+    "base": "https://www.ransomlook.io",
+    "endpoints": {
+      "recent": "/api/recent",
+      "group": "/group/{group}"
+    },
+    "min_gap_seconds": 15,
+    "max_gap_seconds": 30,
+    "batch_cooldown_every": 10,
+    "batch_cooldown_seconds": 60,
+    "timeout": 60,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  },
+  "ransomfeed": {
+    "base": "https://api.ransomfeed.it",
+    "endpoints": {
+      "country": "/country/{country}"
+    },
+    "countries": {
+      "CN": "China",
+      "HK": "Hong Kong",
+      "TW": "Taiwan"
+    },
+    "country_fallback": {
+      "MO": ["CN", "HK"]
+    },
+    "official_rate_limit": "5 requests / 60 seconds (per IP)",
+    "min_gap_seconds": 13,
+    "max_gap_seconds": 15,
+    "penalty_seconds": 65,
+    "timeout": 60
+  },
+  "mallory": {
+    "url": "https://mallory.ai/intelligence/ransomware",
+    "timeout": 45,
+    "min_bytes": 50000,
+    "note": "公开仪表盘“Recent breaches”仅列最近约 10 条；仅作已有条目的辅助佐证，不新增条目、不改地区"
+  },
+  "link_check": {
+    "workers": 6,
+    "min_gap_seconds": 0.5,
+    "max_gap_seconds": 0.8,
+    "timeout": 30,
+    "allow": [200, 301, 302, 403, 429]
+  },
+  "source_labels": {
+    "ransomware.live": "ransomware.live",
+    "ransomlook": "RansomLook",
+    "ransomfeed": "RansomFeed",
+    "mallory": "Mallory（佐证）"
+  }
+}

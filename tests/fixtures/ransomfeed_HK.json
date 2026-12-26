@@ -1,0 +1,34 @@
+[
+  {
+    "id": "900101",
+    "date": "2026-11-15 15:00:00",
+    "victim": "Acme Retail Group",
+    "gang": "TestLeaks",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "country": "Hong Kong",
+    "website": "acme-retail.example",
+    "description": "Fixture sample: duplicate of the RansomLook Acme Retail Group row for exact-name dedupe.",
+    "city": "Hong Kong",
+    "region": "",
+    "dataset_pub": "",
+    "victim_notes": "",
+    "work_sector": "Retail",
+    "fortibleed_leak": "no"
+  },
+  {
+    "id": "900102",
+    "date": "2026-11-13 09:30:00",
+    "victim": "Kowloon Example Logistics Limited",
+    "gang": "DemoCrew",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "country": "Hong Kong",
+    "website": "kowloon-example.example",
+    "description": "Fixture sample: shipment manifests and client contracts claimed.",
+    "city": "Hong Kong",
+    "region": "",
+    "dataset_pub": "",
+    "victim_notes": "",
+    "work_sector": "Transport and Logistics",
+    "fortibleed_leak": "no"
+  }
+]

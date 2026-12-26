@@ -1,0 +1,67 @@
+[
+  {
+    "activity": "Healthcare",
+    "country": "CN",
+    "data_size": "19 GB",
+    "description": "Example Medical Laboratory provides clinical testing services. 19 GB of patient records, appointment schedules and invoices are claimed. Deadline: 2026-11-20 09:00",
+    "discovered": "2026-11-12T09:00:00+00:00",
+    "group_name": "TestLeaks",
+    "post_title": "Example Medical Laboratory (示例医学检验) / Sample Medical Group",
+    "post_url": "",
+    "published": "2026-11-12T09:00:00+00:00",
+    "ransom": "None",
+    "website": "example-med.example"
+  },
+  {
+    "activity": "Financial Services",
+    "country": "CN",
+    "data_size": "None",
+    "description": "Example Capital Securities Co., Ltd. is a securities and asset management firm. Trading records and client contracts are claimed.",
+    "discovered": "2026-11-13T10:00:00+00:00",
+    "group_name": "DemoCrew",
+    "post_title": "Example Capital Securities Co., Ltd.",
+    "post_url": "",
+    "published": "2026-11-13T10:00:00+00:00",
+    "ransom": "None",
+    "website": "example-securities.example"
+  },
+  {
+    "activity": "Technology",
+    "country": "CN",
+    "data_size": "None",
+    "description": "Jiangsu Example Information Technology provides IT services and software development. Source code and project files are claimed.",
+    "discovered": "2026-11-14T02:00:00+00:00",
+    "group_name": "SampleGang",
+    "post_title": "Jiangsu Example Information Technology (江苏示例信息技术) / Demo JV",
+    "post_url": "",
+    "published": "2026-11-14T02:00:00+00:00",
+    "ransom": "None",
+    "website": "js-example.example"
+  },
+  {
+    "activity": "Manufacturing",
+    "country": "CN",
+    "data_size": "None",
+    "description": "Sample Star Industry Co., Ltd. is a textile manufacturer based in Bangkok, Thailand. Customer orders are claimed.",
+    "discovered": "2026-11-13T01:00:00+00:00",
+    "group_name": "TestLeaks",
+    "post_title": "Sample Star Industry Co., Ltd.",
+    "post_url": "",
+    "published": "2026-11-13T01:00:00+00:00",
+    "ransom": "None",
+    "website": "sample-star.example"
+  },
+  {
+    "activity": "Telecom",
+    "country": "CN",
+    "data_size": "None",
+    "description": "Demo Telecom Co., Ltd. is a Canadian telecom carrier with a subsidiary in Shanghai. Call detail records are claimed.",
+    "discovered": "2026-11-15T01:00:00+00:00",
+    "group_name": "DemoCrew",
+    "post_title": "Demo Telecom Co., Ltd.",
+    "post_url": "",
+    "published": "2026-11-15T01:00:00+00:00",
+    "ransom": "None",
+    "website": "demo-telecom.example"
+  }
+]

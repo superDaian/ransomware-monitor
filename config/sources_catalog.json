@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "note": "全部监测对象状态清单。enabled=本期实际启用的源（报告“数据源状态”只列 enabled）；disabled 的条目及原因只写进 SKILL.md，不写进报告。",
+  "items": [
+    {
+      "id": "ransomware_live",
+      "display": "ransomware.live",
+      "url": "https://www.ransomware.live",
+      "tier": "A",
+      "role": "ransomware_feed",
+      "role_label": "受害者流",
+      "status": "enabled"
+    },
+    {
+      "id": "ransomlook",
+      "display": "RansomLook",
+      "url": "https://www.ransomlook.io",
+      "tier": "A",
+      "role": "ransomware_feed",
+      "role_label": "受害者流",
+      "status": "enabled"
+    },
+    {
+      "id": "ransomfeed",
+      "display": "RansomFeed",
+      "url": "https://ransomfeed.it",
+      "tier": "A",
+      "role": "ransomware_feed",
+      "role_label": "受害者流",
+      "status": "enabled"
+    },
+    {
+      "id": "mallory",
+      "display": "Mallory（佐证）",
+      "url": "https://mallory.ai/intelligence/ransomware",
+      "tier": "A",
+      "role": "aux_evidence",
+      "role_label": "辅助佐证",
+      "status": "enabled"
+    },
+    {
+      "id": "ransomwatch",
+      "display": "Ransomwatch",
+      "url": "https://ransomwatch.telemetry.ltd",
+      "tier": "A",
+      "role": "ransomware_feed",
+      "role_label": "受害者流",
+      "status": "disabled",
+      "reason": "项目已归档停更：站点声明 archived，GitHub posts.json 最后一条为 2025-06-16"
+    },
+    {
+      "id": "vecert",
+      "display": "VECERT Analyzer",
+      "url": "https://analyzer.vecert.io",
+      "tier": "A",
+      "role": "ransomware_feed",
+      "role_label": "受害者流",
+      "status": "disabled",
+      "reason": "全站 Cloudflare 挑战（公网直连返回 403 \"Just a moment\"），公开页无法稳定抓取；API 为付费方案"
+    },
+    {
+      "id": "leakix",
+      "display": "LeakIX",
+      "url": "https://leakix.net",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_LEAKIX_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_LEAKIX_KEY）；属按域名反查类，不发布受害者名单"
+    },
+    {
+      "id": "haveibeenpwned",
+      "display": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_HIBP_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_HIBP_KEY）；Domain search 需 HIBP Pwned Domains 付费订阅"
+    },
+    {
+      "id": "intelx",
+      "display": "Intelligence X",
+      "url": "https://intelx.io",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_INTELX_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_INTELX_KEY）；搜索/API 为付费方案"
+    },
+    {
+      "id": "leaked_domains",
+      "display": "Leaked.Domains",
+      "url": "https://leaked.domains",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_LEAKED_DOMAINS_USER / RCM_LEAKED_DOMAINS_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_LEAKED_DOMAINS_USER / RCM_LEAKED_DOMAINS_KEY）；付费订阅 + HTTP Basic API"
+    },
+    {
+      "id": "vulta",
+      "display": "VULTA ULP Search",
+      "url": "https://vulta.pw",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_VULTA_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_VULTA_KEY）；VIP 付费 ULP 凭证搜索，无公开 API 文档"
+    },
+    {
+      "id": "whiteintel",
+      "display": "WhiteIntel",
+      "url": "https://platform.whiteintel.io",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_WHITEINTEL_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_WHITEINTEL_KEY）；Stealer 日志/受感染主机检索为付费平台"
+    },
+    {
+      "id": "darkfeed",
+      "display": "DarkFeed",
+      "url": "https://app.darkfeed.io",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_DARKFEED_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_DARKFEED_KEY）；暗网情报 SaaS 账号制"
+    },
+    {
+      "id": "deaddrop",
+      "display": "Deaddrop",
+      "url": "https://deaddrop.theosintconsultants.com",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_DEADDROP_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_DEADDROP_KEY）；公开搜索已关闭，仅企业级 Telegram 监测/API"
+    },
+    {
+      "id": "osint_industries",
+      "display": "OSINT Industries",
+      "url": "https://app.osint.industries",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "env": "RCM_OSINT_INDUSTRIES_KEY",
+      "reason": "未配置 API Key（环境变量 RCM_OSINT_INDUSTRIES_KEY）；按邮箱/手机号/用户名查询的付费平台"
+    },
+    {
+      "id": "cybernews_pdlc",
+      "display": "Cybernews Personal Data Leak Check",
+      "url": "https://cybernews.com/personal-data-leak-check",
+      "tier": "B",
+      "role": "breach_lookup",
+      "role_label": "暴露反查",
+      "status": "disabled",
+      "reason": "网页表单逐条查询（Cloudflare），无公开 API；不适用于系统化监测"
+    },
+    {
+      "id": "group_ib",
+      "display": "Group-IB",
+      "url": "https://www.group-ib.com",
+      "tier": "C",
+      "role": "background",
+      "role_label": "背景情报",
+      "status": "disabled",
+      "reason": "厂商博客/威胁情报（付费 TI），非受害者名单源，不入受害者表"
+    },
+    {
+      "id": "greynoise",
+      "display": "GreyNoise Visualizer",
+      "url": "https://viz.greynoise.io",
+      "tier": "C",
+      "role": "background",
+      "role_label": "背景情报",
+      "status": "disabled",
+      "reason": "互联网扫描噪声 IP 库，用于研判扫描源而非受害者，不入受害者表"
+    }
+  ]
+}

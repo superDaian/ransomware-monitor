@@ -1,0 +1,8 @@
+[
+  {
+    "match": "Example Engineering",
+    "set_region": "SG",
+    "action": "exclude",
+    "reason": "示例：新加坡工程公司（演示 overrides 优先级）"
+  }
+]

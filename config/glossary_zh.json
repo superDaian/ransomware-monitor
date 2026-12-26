@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "note": "中文提要用的数据类别词表。match 不区分大小写，命中后按 zh 输出；同一类别只记一次。",
+  "data_types": [
+    {
+      "match": "customer names",
+      "zh": "客户姓名"
+    },
+    {
+      "match": "customer name",
+      "zh": "客户姓名"
+    },
+    {
+      "match": "customer data",
+      "zh": "客户数据"
+    },
+    {
+      "match": "customer records",
+      "zh": "客户记录"
+    },
+    {
+      "match": "client data",
+      "zh": "客户数据"
+    },
+    {
+      "match": "personal data",
+      "zh": "个人数据"
+    },
+    {
+      "match": "personal information",
+      "zh": "个人信息"
+    },
+    {
+      "match": "personally identifiable",
+      "zh": "个人身份信息"
+    },
+    {
+      "match": "national id",
+      "zh": "身份证号"
+    },
+    {
+      "match": "identity numbers",
+      "zh": "身份证号"
+    },
+    {
+      "match": "id numbers",
+      "zh": "身份证号"
+    },
+    {
+      "match": "passport",
+      "zh": "护照信息"
+    },
+    {
+      "match": "dates of birth",
+      "zh": "出生日期"
+    },
+    {
+      "match": "date of birth",
+      "zh": "出生日期"
+    },
+    {
+      "match": "social security",
+      "zh": "社会保障号"
+    },
+    {
+      "match": "phone numbers",
+      "zh": "电话号码"
+    },
+    {
+      "match": "phone number",
+      "zh": "电话号码"
+    },
+    {
+      "match": "email addresses",
+      "zh": "电子邮箱"
+    },
+    {
+      "match": "email address",
+      "zh": "电子邮箱"
+    },
+    {
+      "match": "home addresses",
+      "zh": "家庭住址"
+    },
+    {
+      "match": "home address",
+      "zh": "家庭住址"
+    },
+    {
+      "match": "addresses",
+      "zh": "地址信息"
+    },
+    {
+      "match": "employee records",
+      "zh": "员工档案"
+    },
+    {
+      "match": "employee data",
+      "zh": "员工数据"
+    },
+    {
+      "match": "hr records",
+      "zh": "人事记录"
+    },
+    {
+      "match": "payroll",
+      "zh": "薪资记录"
+    },
+    {
+      "match": "attendance",
+      "zh": "考勤记录"
+    },
+    {
+      "match": "invoices",
+      "zh": "发票"
+    },
+    {
+      "match": "payments",
+      "zh": "付款记录"
+    },
+    {
+      "match": "contracts",
+      "zh": "合同"
+    },
+    {
+      "match": "supplier",
+      "zh": "供应商资料"
+    },
+    {
+      "match": "source code",
+      "zh": "源代码"
+    },
+    {
+      "match": "database",
+      "zh": "数据库"
+    },
+    {
+      "match": "credentials",
+      "zh": "账号凭据"
+    },
+    {
+      "match": "chat records",
+      "zh": "聊天记录"
+    },
+    {
+      "match": "medical records",
+      "zh": "医疗记录"
+    },
+    {
+      "match": "financial",
+      "zh": "财务数据"
+    },
+    {
+      "match": "tax records",
+      "zh": "税务记录"
+    },
+    {
+      "match": "orders",
+      "zh": "订单数据"
+    },
+    {
+      "match": "rma",
+      "zh": "退换货记录"
+    },
+    {
+      "match": "warranty",
+      "zh": "保修索赔记录"
+    },
+    {
+      "match": "crm",
+      "zh": "客户关系管理系统数据"
+    },
+    {
+      "match": "production document",
+      "zh": "生产文档"
+    },
+    {
+      "match": "network access",
+      "zh": "网络访问权限"
+    },
+    {
+      "match": "vpn",
+      "zh": "VPN 配置"
+    },
+    {
+      "match": "backups",
+      "zh": "备份数据"
+    },
+    {
+      "match": "backup",
+      "zh": "备份数据"
+    },
+    {
+      "match": "search index",
+      "zh": "搜索索引"
+    },
+    {
+      "match": "shopper queries",
+      "zh": "顾客查询记录"
+    },
+    {
+      "match": "customer queries",
+      "zh": "客户查询记录"
+    },
+    {
+      "match": "account data",
+      "zh": "账户数据"
+    },
+    {
+      "match": "account censuses",
+      "zh": "账户统计"
+    },
+    {
+      "match": "product catalog",
+      "zh": "商品目录"
+    },
+    {
+      "match": "catalog feed",
+      "zh": "商品目录"
+    },
+    {
+      "match": "storefront",
+      "zh": "线上店面数据"
+    },
+    {
+      "match": "staff directory",
+      "zh": "员工名册"
+    },
+    {
+      "match": "marketing data",
+      "zh": "营销数据"
+    },
+    {
+      "match": "claims data",
+      "zh": "理赔数据"
+    },
+    {
+      "match": "patient records",
+      "zh": "患者记录"
+    },
+    {
+      "match": "prescription",
+      "zh": "处方记录"
+    }
+  ]
+}

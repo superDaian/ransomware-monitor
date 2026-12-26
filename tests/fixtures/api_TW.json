@@ -1,0 +1,41 @@
+[
+  {
+    "activity": "Manufacturing",
+    "country": "TW",
+    "data_size": "None",
+    "description": "Example Machine Industrial is a machine tool manufacturer in Taichung, Taiwan. CNC drawings and supplier lists are claimed.",
+    "discovered": "2026-11-15T02:00:00+00:00",
+    "group_name": "SampleGang",
+    "post_title": "Example Machine Industrial",
+    "post_url": "",
+    "published": "2026-11-15T02:00:00+00:00",
+    "ransom": "None",
+    "website": "example-machine.example"
+  },
+  {
+    "activity": "Architecture",
+    "country": "TW",
+    "data_size": "None",
+    "description": "BioDesign Formosana is a bio-architecture firm specialising in green construction and architecture in Taiwan. Project files are claimed.",
+    "discovered": "2026-11-16T03:00:00+00:00",
+    "group_name": "MockTeam",
+    "post_title": "BioDesign Formosana",
+    "post_url": "",
+    "published": "2026-11-16T03:00:00+00:00",
+    "ransom": "None",
+    "website": "biodesign-formosana.example"
+  },
+  {
+    "activity": "Manufacturing",
+    "country": "TW",
+    "data_size": "None",
+    "description": "Siam Demo Technology (Thailand) Co., Ltd. operates a factory in Thailand; the parent company is listed in Taiwan.",
+    "discovered": "2026-11-13T07:00:00+00:00",
+    "group_name": "DemoCrew",
+    "post_title": "Siam Demo Technology (Thailand) Co., Ltd.",
+    "post_url": "",
+    "published": "2026-11-13T07:00:00+00:00",
+    "ransom": "None",
+    "website": "example-thailand.example"
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "buckets": [
+    "CN",
+    "HK",
+    "MO",
+    "TW"
+  ],
+  "primary": [
+    "CN",
+    "HK",
+    "MO"
+  ],
+  "separate": [
+    "TW"
+  ],
+  "bucket_labels": {
+    "CN": "中国大陆",
+    "HK": "中国香港",
+    "MO": "中国澳门",
+    "TW": "台湾地区"
+  },
+  "keywords": [
+    "china",
+    "chinese",
+    "hong kong",
+    "macau",
+    "macao",
+    "taiwan",
+    "jiangsu",
+    "zhejiang",
+    "guangdong",
+    "shanghai",
+    "beijing",
+    "shenzhen",
+    "guangzhou",
+    "hangzhou",
+    "suzhou",
+    "tianjin",
+    "nanjing",
+    "chengdu",
+    "wuhan",
+    "中国",
+    "香港",
+    "澳门",
+    "台湾",
+    "北京",
+    "上海",
+    "深圳",
+    "广州",
+    "杭州",
+    "成都",
+    "武汉",
+    "南京",
+    "天津",
+    "苏州"
+  ],
+  "tlds": [
+    [
+      ".com.cn",
+      "CN"
+    ],
+    [
+      ".net.cn",
+      "CN"
+    ],
+    [
+      ".org.cn",
+      "CN"
+    ],
+    [
+      ".gov.cn",
+      "CN"
+    ],
+    [
+      ".edu.cn",
+      "CN"
+    ],
+    [
+      ".com.hk",
+      "HK"
+    ],
+    [
+      ".org.hk",
+      "HK"
+    ],
+    [
+      ".edu.hk",
+      "HK"
+    ],
+    [
+      ".com.mo",
+      "MO"
+    ],
+    [
+      ".com.tw",
+      "TW"
+    ],
+    [
+      ".org.tw",
+      "TW"
+    ],
+    [
+      ".edu.tw",
+      "TW"
+    ],
+    [
+      ".cn",
+      "CN"
+    ],
+    [
+      ".hk",
+      "HK"
+    ],
+    [
+      ".mo",
+      "MO"
+    ],
+    [
+      ".tw",
+      "TW"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "人工复核决定（虚构示例）。match 为受害者名子串（忽略公司后缀与大小写）；最长匹配优先。每条必须写 reason 与 reviewed_at。",
+  "decisions": [
+    {
+      "match": "Sample Star Industry",
+      "action": "exclude",
+      "set_region": "TH",
+      "reason": "示例：泰国纺织厂，源站误标 CN",
+      "reviewed_at": "2026-12-25",
+      "reviewer": "example"
+    },
+    {
+      "match": "Demo Telecom",
+      "action": "exclude",
+      "set_region": "CA",
+      "reason": "示例：加拿大运营商，仅在上海设有子公司",
+      "reviewed_at": "2026-12-25",
+      "reviewer": "example"
+    },
+    {
+      "match": "Siam Demo Technology",
+      "action": "exclude",
+      "set_region": "TH",
+      "reason": "示例：泰国工厂，主体不在台湾",
+      "reviewed_at": "2026-12-25",
+      "reviewer": "example"
+    }
+  ]
+}

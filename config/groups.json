@@ -1,0 +1,18 @@
+{
+  "test leaks": {
+    "rl_slug": "testleaks",
+    "type": "示例数据：虚构团伙 A"
+  },
+  "demo crew": {
+    "rl_slug": "democrew",
+    "type": "示例数据：虚构团伙 B"
+  },
+  "sample gang": {
+    "rl_slug": "samplegang",
+    "type": "示例数据：虚构团伙 C"
+  },
+  "mockteam": {
+    "rl_slug": "mockteam",
+    "type": "示例数据：虚构团伙 D"
+  }
+}

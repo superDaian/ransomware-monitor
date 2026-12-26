@@ -1,0 +1,67 @@
+[
+  {
+    "activity": "Retail & E-Commerce",
+    "country": "HK",
+    "data_size": "19 GB",
+    "description": "Acme Retail Group operates retail and e-commerce stores in Hong Kong. Customer names, phone numbers and invoices are claimed. Our demand is $500,000 in BTC. Status: Not paid.",
+    "discovered": "2026-11-12T08:00:00+00:00",
+    "group_name": "TestLeaks",
+    "post_title": "Acme Retail Group",
+    "post_url": "",
+    "published": "2026-11-12T08:00:00+00:00",
+    "ransom": "None",
+    "website": "acme-retail.example"
+  },
+  {
+    "activity": "Finance",
+    "country": "HK",
+    "data_size": "None",
+    "description": "Sino Example Securities is a Hong Kong-based securities and investment firm. Client account records are claimed.",
+    "discovered": "2026-11-13T10:00:00+00:00",
+    "group_name": "DemoCrew",
+    "post_title": "Sino Example Securities",
+    "post_url": "",
+    "published": "2026-11-13T10:00:00+00:00",
+    "ransom": "None",
+    "website": "sino-example-securities.example"
+  },
+  {
+    "activity": "Investment",
+    "country": "HK",
+    "data_size": "None",
+    "description": "Crown Example Investment Ltd is a Hong Kong-listed investment holding company. Board documents are claimed.",
+    "discovered": "2026-11-13T09:00:00+00:00",
+    "group_name": "DemoCrew",
+    "post_title": "Crown Example Investment Ltd",
+    "post_url": "",
+    "published": "2026-11-13T09:00:00+00:00",
+    "ransom": "None",
+    "website": "crown-example.example"
+  },
+  {
+    "activity": "Architecture",
+    "country": "HK",
+    "data_size": "None",
+    "description": "GreenBuild Society (iBeam example platform) is a Hong Kong non-profit promoting green building assessment. Member records are claimed.",
+    "discovered": "2026-11-14T09:00:00+00:00",
+    "group_name": "TestLeaks",
+    "post_title": "GreenBuild Society (iBeam example platform, www.example.hk)",
+    "post_url": "",
+    "published": "2026-11-14T09:00:00+00:00",
+    "ransom": "None",
+    "website": "example.hk"
+  },
+  {
+    "activity": "Engineering",
+    "country": "HK",
+    "data_size": "None",
+    "description": "Example Engineering is a Singapore-based engineering consultancy with a Hong Kong branch. Project files are claimed.",
+    "discovered": "2026-11-13T12:00:00+00:00",
+    "group_name": "DemoCrew",
+    "post_title": "Example Engineering",
+    "post_url": "",
+    "published": "2026-11-13T12:00:00+00:00",
+    "ransom": "None",
+    "website": "example-engineering.example"
+  }
+]

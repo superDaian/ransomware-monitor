@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "note": "示例企业中文名映射（虚构数据）。match 为受害者名或域名子串（忽略大小写），最长匹配优先。status=confirmed 已核实名称；translit 音译（报告加「音译」徽标）；tentative 未核实示例；anonymous 匿名主体。",
+  "victims": [
+    {
+      "match": "Acme Retail Group",
+      "zh": "阿克梅零售集团",
+      "status": "confirmed"
+    },
+    {
+      "match": "Example Medical Laboratory",
+      "zh": "示例医学检验",
+      "status": "confirmed"
+    },
+    {
+      "match": "Example Capital Securities",
+      "zh": "示例资本证券",
+      "status": "confirmed"
+    },
+    {
+      "match": "Jiangsu Example Information Technology",
+      "zh": "江苏示例信息技术",
+      "status": "confirmed"
+    },
+    {
+      "match": "Sino Example Securities",
+      "zh": "中示例证券",
+      "status": "confirmed"
+    },
+    {
+      "match": "Crown Example Investment",
+      "zh": "皇冠示例投资",
+      "status": "confirmed"
+    },
+    {
+      "match": "GreenBuild Society",
+      "zh": "绿色建筑协会",
+      "status": "confirmed"
+    },
+    {
+      "match": "Example Machine Industrial",
+      "zh": "示例机械工业",
+      "status": "confirmed"
+    },
+    {
+      "match": "BioDesign Formosana",
+      "zh": "示例生物建筑设计",
+      "status": "confirmed"
+    },
+    {
+      "match": "Beta Logistics",
+      "zh": "贝塔物流",
+      "status": "translit",
+      "method": "pinyin_translit"
+    },
+    {
+      "match": "Legacy Co",
+      "zh": "莱加西",
+      "status": "tentative"
+    }
+  ]
+}

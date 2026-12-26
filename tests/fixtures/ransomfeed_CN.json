@@ -1,0 +1,50 @@
+[
+  {
+    "id": "900001",
+    "date": "2026-11-14 10:00:00",
+    "victim": "Fujian Example Electronics Co., Ltd.",
+    "gang": "TestLeaks",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "country": "China",
+    "website": "https://www.fj-example.example/about",
+    "description": "Fixture sample: manufacturing ERP and customer database claimed, 45 GB.",
+    "city": "Fuzhou",
+    "region": "Fujian",
+    "dataset_pub": "",
+    "victim_notes": "",
+    "work_sector": "Manufacturing",
+    "fortibleed_leak": "no"
+  },
+  {
+    "id": "900002",
+    "date": "2026-11-14 06:30:00",
+    "victim": "Macau Example Hotel",
+    "gang": "DemoCrew",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "country": "China",
+    "website": "macau-example-hotel.example",
+    "description": "Fixture sample: guest records and booking system claimed.",
+    "city": "Macau",
+    "region": "Macau",
+    "dataset_pub": "",
+    "victim_notes": "",
+    "work_sector": "Hospitality",
+    "fortibleed_leak": "no"
+  },
+  {
+    "id": "900003",
+    "date": "2026-10-02 09:00:00",
+    "victim": "Old Window Hotel Group",
+    "gang": "SampleGang",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "country": "China",
+    "website": "old-window.example",
+    "description": "Out-of-window fixture row (should not enter the 11-10..11-17 report).",
+    "city": "Shanghai",
+    "region": "Shanghai",
+    "dataset_pub": "",
+    "victim_notes": "",
+    "work_sector": "Hospitality",
+    "fortibleed_leak": "no"
+  }
+]

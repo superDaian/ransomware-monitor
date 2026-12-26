@@ -1,0 +1,22 @@
+{
+  "order": ["retail", "hospitality", "technology", "healthcare", "finance", "manufacturing", "government", "other"],
+  "labels": {
+    "retail": ["🛍️", "零售 · 美妆"],
+    "hospitality": ["🍽️", "酒店餐饮"],
+    "technology": ["💻", "科技 · 绿色建筑"],
+    "healthcare": ["🏥", "医疗健康"],
+    "finance": ["🏦", "金融服务"],
+    "manufacturing": ["🏭", "制造业"],
+    "government": ["🏛️", "政府与国防"],
+    "other": ["📁", "其他"]
+  },
+  "keywords": {
+    "retail": ["retail", "e-commerce", "consumer", "beauty", "storefront"],
+    "hospitality": ["hospitality", "hotel", "restaurant", "food service", "tourism"],
+    "technology": ["technology", "it services", "software", "digital", "internet", "semiconductor", "green-building", "green construction", "bio-architecture", "architecture", "certification", "telecom", "information technology"],
+    "healthcare": ["health", "medical", "hospital", "genomic", "genetic", "pharma", "ivd", "clinic", "biotech", "laboratory"],
+    "finance": ["financial", "bank", "insurance", "securities", "investment", "asset management", "fintech"],
+    "manufacturing": ["manufactur", "industrial", "machinery", "machine", "textile", "chemical", "automotive", "steel", "elevator"],
+    "government": ["government", "defense", "public sector", "municipal", "education", "school"]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "note": "B 轨（暴露核查）声明式配置：按域名反查的 10 个平台。无对应环境变量 Key 时一律标记“未配置，未启用”且绝不出网；adapter=manual 表示该平台无公开可用的 API 文档，仅供人工查询指引。所有 http 适配器均未做 live 实测（当前无任何 Key），首次启用时请先用单个域名验证。",
+  "sources": [
+    {
+      "id": "leakix",
+      "name": "LeakIX",
+      "url": "https://leakix.net/",
+      "adapter": "http",
+      "auth": {"type": "header", "header": "api-key", "env": "RCM_LEAKIX_KEY"},
+      "request": {
+        "method": "GET",
+        "url_template": "https://leakix.net/search?scope=lite&q=domain:{domain}",
+        "query": "domain"
+      },
+      "response": {"format": "json", "rows_path": ""},
+      "rate_limit": {"min_gap_seconds": 2.0, "max_gap_seconds": 3.0},
+      "note": "免费/付费账号均可申请 API Key；scope=lite 支持 domain: 查询",
+      "docs_url": "https://leakix.net/",
+      "adapter_tested": false
+    },
+    {
+      "id": "haveibeenpwned",
+      "name": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/",
+      "adapter": "http",
+      "auth": {"type": "header", "header": "hibp-api-key", "env": "RCM_HIBP_KEY"},
+      "request": {
+        "method": "GET",
+        "url_template": "https://haveibeenpwned.com/api/v3/breachedaccount/{domain}?truncateResponse=false",
+        "query": "domain"
+      },
+      "response": {"format": "json", "rows_path": ""},
+      "rate_limit": {"min_gap_seconds": 2.5, "max_gap_seconds": 3.5},
+      "note": "Domain search 需 HIBP Pwned Domains 付费订阅；免费层仅单邮箱查询",
+      "docs_url": "https://haveibeenpwned.com/API/v3",
+      "adapter_tested": false
+    },
+    {
+      "id": "intelx",
+      "name": "Intelligence X",
+      "url": "https://intelx.io/",
+      "adapter": "http",
+      "auth": {"type": "header", "header": "x-key", "env": "RCM_INTELX_KEY"},
+      "request": {
+        "method": "POST",
+        "url_template": "https://2.intelx.io/intelligent/search",
+        "json_body": {"term": "{domain}", "maxresults": 100, "media": 0, "sort": 2, "terminate": []},
+        "query": "domain"
+      },
+      "response": {"format": "json", "rows_path": "records"},
+      "rate_limit": {"min_gap_seconds": 4.0, "max_gap_seconds": 6.0},
+      "note": "搜索/API 为付费方案；结果通常需再用 /intelligent/result 取详情",
+      "docs_url": "https://intelx.io/",
+      "adapter_tested": false
+    },
+    {
+      "id": "leaked_domains",
+      "name": "Leaked.Domains",
+      "url": "https://leaked.domains/",
+      "adapter": "http",
+      "auth": {
+        "type": "basic",
+        "env_user": "RCM_LEAKED_DOMAINS_USER",
+        "env_pass": "RCM_LEAKED_DOMAINS_KEY"
+      },
+      "request": {
+        "method": "GET",
+        "url_template": "",
+        "query": "domain",
+        "note": "API 基址为 https://api.leaked.domains（HTTP Basic），具体查询路径以官网 API Reference 为准，启用前需补全 url_template"
+      },
+      "response": {"format": "json", "rows_path": ""},
+      "rate_limit": {"min_gap_seconds": 2.0, "max_gap_seconds": 3.0},
+      "note": "付费订阅；HTTP Basic（账号邮箱 + API Key）",
+      "docs_url": "https://api.leaked.domains/",
+      "adapter_tested": false
+    },
+    {
+      "id": "vulta",
+      "name": "VULTA ULP Search",
+      "url": "https://vulta.pw/",
+      "adapter": "manual",
+      "auth": {"type": "none", "env": "RCM_VULTA_KEY"},
+      "request": null,
+      "response": null,
+      "rate_limit": null,
+      "note": "VIP 付费 ULP 凭证搜索（网页/REST），无公开 API 文档；需账号后在控制台按域名人工查询",
+      "docs_url": "https://vulta.pw/pricing",
+      "adapter_tested": false
+    },
+    {
+      "id": "whiteintel",
+      "name": "WhiteIntel",
+      "url": "https://platform.whiteintel.io/",
+      "adapter": "manual",
+      "auth": {"type": "none", "env": "RCM_WHITEINTEL_KEY"},
+      "request": null,
+      "response": null,
+      "rate_limit": null,
+      "note": "Stealer 日志 / 受感染主机按域名检索，付费平台；无公开 API 文档，需账号后人工查询",
+      "docs_url": "https://whiteintel.io/",
+      "adapter_tested": false
+    },
+    {
+      "id": "darkfeed",
+      "name": "DarkFeed",
+      "url": "https://app.darkfeed.io/",
+      "adapter": "manual",
+      "auth": {"type": "none", "env": "RCM_DARKFEED_KEY"},
+      "request": null,
+      "response": null,
+      "rate_limit": null,
+      "note": "暗网情报 SaaS，账号制；无公开 API 文档，需账号后人工查询",
+      "docs_url": "https://darkfeed.io/",
+      "adapter_tested": false
+    },
+    {
+      "id": "deaddrop",
+      "name": "Deaddrop（The OSINT Consultants）",
+      "url": "https://deaddrop.theosintconsultants.com/",
+      "adapter": "manual",
+      "auth": {"type": "none", "env": "RCM_DEADDROP_KEY"},
+      "request": null,
+      "response": null,
+      "rate_limit": null,
+      "note": "公开搜索已关闭；仅企业级 Telegram 监测房间 / Discovery API（需商务联系）",
+      "docs_url": "https://theosintconsultants.com/deaddrop-intelligence",
+      "adapter_tested": false
+    },
+    {
+      "id": "osint_industries",
+      "name": "OSINT Industries",
+      "url": "https://app.osint.industries/",
+      "adapter": "manual",
+      "auth": {"type": "none", "env": "RCM_OSINT_INDUSTRIES_KEY"},
+      "request": null,
+      "response": null,
+      "rate_limit": null,
+      "note": "按邮箱/手机号/用户名反查的付费平台；无公开 API 文档，需账号后人工查询",
+      "docs_url": "https://www.osint.industries/",
+      "adapter_tested": false
+    },
+    {
+      "id": "cybernews_pdlc",
+      "name": "Cybernews Personal Data Leak Check",
+      "url": "https://cybernews.com/personal-data-leak-check/",
+      "adapter": "manual",
+      "auth": {"type": "none", "env": ""},
+      "request": null,
+      "response": null,
+      "rate_limit": null,
+      "note": "网页表单逐条查询（Cloudflare 防护），无公开 API；仅适合人工抽查单个邮箱",
+      "docs_url": "https://cybernews.com/personal-data-leak-check/",
+      "adapter_tested": false
+    }
+  ]
+}

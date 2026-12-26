@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国区勒索软件受害组织监测 · 2026-11-10 ~ 2026-11-17</title>
+<style>/* ransomware-cn-monitor · light editorial report skin
+   Self-contained: no webfonts, no external assets, print-friendly. */
+
+:root{
+  --ink:#111827; --ink2:#374151; --muted:#6b7280; --line:#e5e7eb;
+  --bg:#f7f8fa; --panel:#ffffff;
+  --accent:#b91c1c; --accent2:#7f1d1d;
+  --blue:#1d4ed8; --blue-bg:#eff6ff;
+  --green:#047857; --green-bg:#ecfdf5;
+  --amber:#b45309; --amber-bg:#fffbeb;
+  --slate:#0f172a; --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;
+  font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,
+    -apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
+
+/* ---------- hero ---------- */
+header{
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#7f1d1d 140%);
+  color:#f8fafc;margin:0 -22px 26px;padding:40px 30px 34px;border-radius:0 0 14px 14px;
+}
+header .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:#fca5a5;font-weight:700}
+header h1{font-size:30px;line-height:1.35;margin:9px 0 8px;font-weight:700;letter-spacing:-.01em}
+header h1 span{color:#fca5a5}
+header .lede{color:#cbd5e1;font-size:14.5px;margin:0;max-width:860px}
+header .lede strong{color:#fff}
+header .dot{display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#22c55e;margin-right:7px;vertical-align:1px}
+
+/* ---------- stat cards ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.stat .n{font-size:28px;font-weight:800;line-height:1.1;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted);margin-top:6px}
+.stat.danger{border-top:3px solid var(--accent)}
+.stat.warn{border-top:3px solid #d97706}
+.stat.ok{border-top:3px solid var(--green)}
+
+/* ---------- callout / toc ---------- */
+.callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:8px;padding:13px 17px;font-size:13.5px;color:var(--ink2);margin:14px 0 18px}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 26px}
+.toc a{font-size:12.5px;color:#334155;background:#eef2f7;border:1px solid var(--line);
+  border-radius:999px;padding:3px 11px}
+.toc a:hover{background:#e2e8f0;text-decoration:none}
+
+/* ---------- sections ---------- */
+section{margin:34px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;
+  padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sec-head .icon{font-size:17px}
+.sec-head h2{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sec-head .count{margin-left:auto;font-size:12px;color:var(--muted);
+  background:#eef2f7;border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+/* ---------- victim cards ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 19px;margin:11px 0;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:6px}
+.card-top h3{font-size:15.5px;margin:0 8px 0 0;font-weight:700;line-height:1.45}
+.badge{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;
+  padding:1px 8px;border:1px solid var(--line);color:var(--muted);background:#f9fafb;
+  white-space:nowrap}
+.badge.cn{color:#7f1d1d;background:#fef2f2;border-color:#fecaca}
+.badge.hk{color:#1e40af;background:var(--blue-bg);border-color:#bfdbfe}
+.badge.mo{color:#92400e;background:var(--amber-bg);border-color:#fde68a}
+.badge.tw{color:#065f46;background:var(--green-bg);border-color:#a7f3d0}
+.badge.group{color:#334155;background:#eef2f7}
+.badge.new{color:#fff;background:var(--accent);border-color:var(--accent)}
+.badge.live{color:#065f46;background:var(--green-bg);border-color:#a7f3d0}
+.badge.pending{color:#92400e;background:var(--amber-bg);border-color:#fde68a}
+.badge.expired{color:#7f1d1d;background:#fef2f2;border-color:#fecaca}
+.badge.listed{color:#1e40af;background:var(--blue-bg);border-color:#bfdbfe}
+
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:8px 18px;margin:8px 0 10px}
+.meta .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meta .v{font-size:13px;color:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  font-size:12px;word-break:break-all}
+.desc{font-size:13.5px;color:var(--ink2);margin:8px 0}
+.exposure{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.chip{font-size:11.5px;color:#334155;background:#f1f5f9;border:1px solid var(--line);
+  border-radius:5px;padding:1px 7px}
+.chip b{color:var(--slate)}
+.chip.red{color:#7f1d1d;background:#fef2f2;border-color:#fecaca}
+.chip.amber{color:#92400e;background:var(--amber-bg);border-color:#fde68a}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font-size:12px}
+.links a{background:#f8fafc;border:1px solid var(--line);border-radius:6px;
+  padding:2px 9px;color:#1e40af}
+.links a.ghost{color:var(--muted)}
+.onion{margin-top:9px;font-size:11px;color:var(--muted);word-break:break-all}
+.onion .tag{background:#111827;color:#f9fafb;border-radius:4px;padding:0 5px;
+  margin-right:6px;font-size:10px;font-weight:700}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:12.5px;
+  border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{background:#f1f5f9;font-size:11.5px;color:#334155;font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fcfcfd}
+td .sub{display:block;font-size:11px;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grade{font-weight:700;font-size:11px;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.gA{background:#dcfce7;color:#166534}
+.gB{background:#dbeafe;color:#1e40af}
+.gC{background:#fef3c7;color:#92400e}
+.gD{background:#f3f4f6;color:#6b7280}
+
+/* ---------- dedupe / review ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 18px}
+.panel h3{font-size:14.5px;margin:0 0 8px}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{font-size:13px;margin:4px 0;color:var(--ink2)}
+.kv{display:flex;gap:8px;font-size:13px;color:var(--ink2);margin:3px 0}
+.kv b{color:var(--slate);min-width:88px}
+
+/* ---------- method ---------- */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.method .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 17px}
+.method .box h3{font-size:13.5px;margin:0 0 6px;color:var(--accent2)}
+.method .box p,.method .box li{font-size:12.5px;color:var(--ink2)}
+.method .box ul{margin:4px 0 0;padding-left:18px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:7px;padding:10px 12px;
+  font-size:11.5px;line-height:1.6;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px}
+
+/* ---------- footer ---------- */
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ---------- bilingual names / Chinese summary ---------- */
+.zh-name{font-weight:700}
+.en-name{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:7px}
+.zh-pending{font-size:11px;color:var(--muted);background:#f3f4f6;border:1px solid var(--line);
+  border-radius:999px;padding:1px 7px;margin-left:7px;font-weight:500}
+.zh-badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;
+  padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.zh-badge.translit{color:#92400e;background:var(--amber-bg);border:1px solid #fde68a}
+
+/* ---------- run parameters / source status ---------- */
+.params-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:8px 18px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:13px 17px}
+.param .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.param .v{font-size:13px;color:var(--ink2);margin-top:2px}
+table tr.total-row td{background:#f8fafc;border-top:2px solid var(--line)}
+.zh-box{background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:10px 13px;margin:10px 0}
+.zh-label{font-size:10.5px;letter-spacing:.05em;color:var(--blue);font-weight:700;margin-bottom:3px}
+.zh-box p{margin:0;font-size:13.5px;color:var(--ink2)}
+.dtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.dtag{font-size:11px;color:#334155;background:#eef2f7;border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px}
+details.orig{margin-top:9px;font-size:12.5px}
+details.orig summary{cursor:pointer;color:var(--muted);outline:none}
+details.orig[open] summary{margin-bottom:4px}
+
+/* ---------- trends ---------- */
+.trend-stats{margin-top:12px}
+.wk-row{display:grid;grid-template-columns:96px 1fr 34px;gap:8px;align-items:center;
+  margin:7px 0;font-size:12px;color:var(--ink2)}
+.wk-track{height:12px;background:#eef2f7;border-radius:4px;overflow:hidden}
+.wk-fill{display:block;height:100%;background:linear-gradient(90deg,#b91c1c,#ef4444);border-radius:4px}
+.wk-v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.insights{margin:4px 0 0;padding-left:20px}
+.insights li{font-size:13px;margin:5px 0;color:var(--ink2)}
+.delta-up{color:var(--accent);font-weight:700}
+.delta-down{color:var(--green);font-weight:700}
+.delta-flat{color:var(--muted)}
+
+/* ---------- responsive / print ---------- */
+@media (max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2,.method{grid-template-columns:1fr}
+  header h1{font-size:24px}
+  .meta{grid-template-columns:1fr 1fr}
+  table{font-size:11.5px}
+  th,td{padding:7px 8px}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  header{background:#0f172a !important;-webkit-print-color-adjust:exact;
+    print-color-adjust:exact;margin:0 0 18px;padding:24px 0}
+  .wrap{padding:0 6mm}
+  .card,.stat,.panel,.method .box,table{box-shadow:none}
+  .toc{display:none}
+  section{break-inside:auto}
+  .card,tr{break-inside:avoid}
+  .sec-head{break-after:avoid}
+  a{color:#111827;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker"><span class="dot"></span> 公开泄露站点监测 · 生成于 2026-12-26 10:56 UTC</div>
+  <h1>中国区 <span>勒索软件</span> 受害组织监测</h1>
+  <p class="lede">统计窗口：<strong>UTC 2026-11-10 00:00 → 2026-11-17 23:59</strong>（北京时间 2026-11-10 08:00 → 2026-11-18 07:59）。
+  数据来自 ransomware.live、RansomLook、RansomFeed 与 Mallory（佐证）；中国大陆 / 中国香港 / 中国澳门 / 台湾地区四桶分列。
+  共命中 <strong>15 条</strong>，涉及 <strong>4 个组织</strong>。</p>
+</header>
+
+<section id="params-sec">
+  <div class="sec-head"><span class="icon">🧾</span><h2>本次参数</h2>
+    <span class="count">由用户确认后执行</span></div>
+  <div class="params-grid"><div class="param"><div class="k">统计窗口</div><div class="v">UTC 2026-11-10 00:00 → 2026-11-17 23:59（北京时间 2026-11-10 08:00 → 2026-11-18 07:59）</div></div><div class="param"><div class="k">对比基线</div><div class="v">不对比</div></div><div class="param"><div class="k">所选地区</div><div class="v">中国大陆、中国香港、中国澳门、台湾地区（全部 · 中国区）</div></div><div class="param"><div class="k">参数确认时间</div><div class="v">2026-12-25 20:00 +08:00</div></div><div class="param"><div class="k">报告生成时间</div><div class="v">2026-12-26 10:56 UTC</div></div></div>
+</section>
+<div class="stats">
+  <div class="stat danger"><div class="n">15</div><div class="l">公开勒索记录</div></div>
+  <div class="stat"><div class="n">4 / 7 / 1 / 3</div><div class="l">中国大陆 / 中国香港 / 中国澳门 / 台湾地区</div></div>
+  <div class="stat warn"><div class="n">4</div><div class="l">涉及勒索组织</div></div>
+  <div class="stat ok"><div class="n">2</div><div class="l">双源交叉条目</div></div>
+</div>
+<div class="callout"><b>本窗口要点：</b>共 15 条公开记录，其中 中国大陆 4 条、中国香港 7 条、中国澳门 1 条、台湾地区 3 条；0 条处于待公开状态，2 条获得双源交叉。出现最多的组织是 DemoCrew（6 条）。所有条目均为团伙单方面声明，未经企业确认。</div>
+<nav class="toc"><a href="#overview">地区概览</a><a href="#sources">数据源</a><a href="#trend">趋势分析</a><a href="#region-cn">中国大陆</a><a href="#region-hk">中国香港</a><a href="#region-mo">中国澳门</a><a href="#region-tw">台湾地区</a><a href="#dedupe">去重与复核</a><a href="#groups">组织速览</a><a href="#method">方法与口径</a></nav>
+<section id="overview">
+  <div class="sec-head"><span class="icon">🗺️</span><h2>地区概览</h2><span class="count">去重后</span></div>
+  <div class="table-wrap"><table><thead><tr><th>地区</th><th class="num">条目</th><th class="num">占比</th><th>主要行业</th><th>主要组织</th></tr></thead><tbody><tr><td><b>中国大陆</b></td><td class="num">4</td><td class="num">27%</td><td>制造业（1）、科技 · 绿色建筑（1）</td><td>TestLeaks（2）、SampleGang（1）</td></tr><tr><td><b>中国香港</b></td><td class="num">7</td><td class="num">47%</td><td>其他（3）、金融服务（2）</td><td>DemoCrew（4）、TestLeaks（3）</td></tr><tr><td><b>中国澳门</b></td><td class="num">1</td><td class="num">7%</td><td>酒店餐饮（1）</td><td>DemoCrew（1）</td></tr><tr><td><b>台湾地区</b></td><td class="num">3</td><td class="num">20%</td><td>制造业（2）、科技 · 绿色建筑（1）</td><td>SampleGang（2）、MockTeam（1）</td></tr><tr class="total-row"><td><b>中国区合计</b></td><td class="num"><b>15</b></td><td class="num">100%</td><td>制造业（3）、科技 · 绿色建筑（3）</td><td>DemoCrew（6）、TestLeaks（5）</td></tr></tbody></table></div>
+  <h3 style="margin-top:18px">行业结构（按地区）</h3>
+  <div class="table-wrap"><table><thead><tr><th>行业</th><th class="num">中国大陆</th><th class="num">中国香港</th><th class="num">中国澳门</th><th class="num">台湾地区</th><th class="num">中国区合计</th></tr></thead><tbody><tr><td>零售 · 美妆</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num"><b>1</b></td></tr><tr><td>酒店餐饮</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><b>1</b></td></tr><tr><td>科技 · 绿色建筑</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num"><b>3</b></td></tr><tr><td>医疗健康</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>1</b></td></tr><tr><td>金融服务</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num"><b>3</b></td></tr><tr><td>制造业</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num"><b>3</b></td></tr><tr><td>其他</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><b>3</b></td></tr><tr class="total-row"><td><b>中国区合计</b></td><td class="num"><b>4</b></td><td class="num"><b>7</b></td><td class="num"><b>1</b></td><td class="num"><b>3</b></td><td class="num"><b>15</b></td></tr></tbody></table></div>
+</section>
+
+<section id="sources">
+  <div class="sec-head"><span class="icon">📡</span><h2>数据源状态</h2>
+    <span class="count">本期启用</span></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>来源</th><th>角色</th><th class="num">涉及条目</th><th>说明</th></tr></thead>
+    <tbody><tr><td><b>ransomware.live</b></td><td>受害者流</td><td class="num">9</td><td>受害者声明元数据</td></tr><tr><td><b>RansomLook</b></td><td>受害者流</td><td class="num">4</td><td>受害者声明元数据</td></tr><tr><td><b>RansomFeed</b></td><td>受害者流</td><td class="num">5</td><td>受害者声明元数据</td></tr><tr><td><b>Mallory（佐证）</b></td><td>辅助佐证</td><td class="num">1</td><td>仅作已有条目的佐证，不新增条目、不改地区</td></tr></tbody></table></div>
+</section>
+
+<section id="trend">
+  <div class="sec-head"><span class="icon">📈</span><h2>趋势分析</h2>
+    <span class="count">无上期基线</span></div>
+  <div class="stats trend-stats">
+    <div class="stat danger"><div class="n">15</div><div class="l">本周期条目</div></div>
+    <div class="stat"><div class="n">—</div><div class="l">上期条目</div></div>
+    <div class="stat warn"><div class="n">—</div><div class="l">环比变化</div></div>
+    <div class="stat ok"><div class="n">—</div><div class="l">本期新出现团伙</div></div>
+  </div>
+  <div class="grid2" style="margin-top:13px">
+    <div class="panel">
+      <h3>按周披露节奏</h3>
+      <div class="wk-row"><span>11-10~11-16</span><span class="wk-track"><span class="wk-fill" style="width:100%"></span></span><span class="wk-v">15</span></div><div class="wk-row"><span>11-17</span><span class="wk-track"><span class="wk-fill" style="width:0%"></span></span><span class="wk-v">0</span></div>
+    </div>
+    <div class="panel">
+      <h3>关键判断</h3>
+      <ul class="insights"><li>本周期共 15 条（无上期基线）。</li><li>地区分布：中国大陆 4 条、中国香港 7 条、中国澳门 1 条、台湾地区 3 条。</li><li>最活跃团伙为 DemoCrew（6 条，占 40%）。</li><li>行业集中在 制造业（3）、科技 · 绿色建筑（3），合计占 40%。</li><li>披露高峰出现在 11-10~11-16（15 条）。</li><li>已公开或截止已过 2 条（13%），待公开 0 条。</li></ul>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">地区对比</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>地区</th><th class="num">本期</th><th class="num">上期</th><th class="num">变化</th></tr></thead>
+    <tbody><tr><td>中国大陆</td><td class="num">4</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>中国香港</td><td class="num">7</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>中国澳门</td><td class="num">1</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>台湾地区</td><td class="num">3</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr class="total-row"><td><b>中国区合计</b></td><td class="num"><b>15</b></td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr></tbody></table></div>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <h3>团伙活跃度</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>组织</th><th class="num">本期</th><th class="num">上期</th><th class="num">变化</th></tr></thead>
+        <tbody><tr><td>DemoCrew</td><td class="num">6</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>TestLeaks</td><td class="num">5</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>SampleGang</td><td class="num">3</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>MockTeam</td><td class="num">1</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr></tbody></table></div>
+    </div>
+    <div>
+      <h3>行业结构</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>行业</th><th class="num">本期</th><th class="num">上期</th><th class="num">变化</th></tr></thead>
+        <tbody><tr><td>制造业</td><td class="num">3</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>科技 · 绿色建筑</td><td class="num">3</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>金融服务</td><td class="num">3</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>其他</td><td class="num">3</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>医疗健康</td><td class="num">1</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr><tr><td>零售 · 美妆</td><td class="num">1</td><td class="num">—</td><td class="num"><span class="delta-flat">—</span></td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+<section id="region-cn"><div class="sec-head"><span class="icon">📍</span><h2>中国大陆</h2><span class="count">4 条</span></div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">江苏示例信息技术</span><span class="en-name">Jiangsu Example Information Technology (江苏示例信息技术) / Demo JV</span></h3>
+      <span class="badge cn">中国大陆</span><span class="badge group">SampleGang</span><span class="badge ">待核实</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">科技 · 绿色建筑 · Technology</div></div><div><div class="k">发现时间</div><div class="v">2026-11-14 02:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">js-example.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>SampleGang 于 11 月 14 日将江苏示例信息技术列入泄露站点，声称获取 None 数据，涉及源代码、退换货记录。站点未主张数据泄露。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">源代码</span><span class="dtag">退换货记录</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Jiangsu Example Information Technology provides IT services and software development. Source code and project files are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/samplegang" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/SampleGang" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://js-example.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">示例医学检验</span><span class="en-name">Example Medical Laboratory (示例医学检验) / Sample Medical Group</span></h3>
+      <span class="badge cn">中国大陆</span><span class="badge group">TestLeaks</span><span class="badge expired">截止已过</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">医疗健康 · Healthcare</div></div><div><div class="k">发现时间</div><div class="v">2026-11-12 09:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">2026-11-20 09:00 UTC</div></div><div><div class="k">数据量</div><div class="v">19 GB</div></div><div><div class="k">域名</div><div class="v mono">example-med.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>TestLeaks 于 11 月 12 日将示例医学检验列入泄露站点，声称获取 19 GB 数据，涉及患者记录、发票，设定的公开截止时间为 11 月 20 日。截止时间已过，数据可能已公开。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">患者记录</span><span class="dtag">发票</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Example Medical Laboratory provides clinical testing services. 19 GB of patient records, appointment schedules and invoices are claimed. Deadline: 2026-11-20 09:00</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span><span class="chip amber">截止 <b>2026-11-20 09:00 UTC</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/testleaks" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/TestLeaks" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://example-med.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">示例资本证券</span><span class="en-name">Example Capital Securities Co., Ltd.</span></h3>
+      <span class="badge cn">中国大陆</span><span class="badge group">DemoCrew</span><span class="badge ">待核实</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">金融服务 · Financial Services</div></div><div><div class="k">发现时间</div><div class="v">2026-11-13 10:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">example-securities.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>DemoCrew 于 11 月 13 日将示例资本证券列入泄露站点，声称获取 None 数据，涉及合同。站点未主张数据泄露。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">合同</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Example Capital Securities Co., Ltd. is a securities and asset management firm. Trading records and client contracts are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/democrew" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/DemoCrew" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://example-securities.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="en-name">Fujian Example Electronics Co., Ltd.</span><span class="zh-pending">待音译</span></h3>
+      <span class="badge cn">中国大陆</span><span class="badge group">TestLeaks</span><span class="badge listed">已挂出</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">制造业 · Manufacturing</div></div><div><div class="k">发现时间</div><div class="v">2026-11-14 09:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">未披露</div></div><div><div class="k">域名</div><div class="v mono">fj-example.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>TestLeaks 于 11 月 14 日将 Fujian Example Electronics Co., Ltd.列入泄露站点，声称获取 45 GB 数据，涉及客户数据、数据库。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">客户数据</span><span class="dtag">数据库</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Fixture sample: manufacturing ERP and customer database claimed, 45 GB.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>RansomFeed</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/testleaks" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/TestLeaks" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://fj-example.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div></section><section id="region-hk"><div class="sec-head"><span class="icon">📍</span><h2>中国香港</h2><span class="count">7 条</span></div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">阿克梅零售集团</span><span class="en-name">Acme Retail Group</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">TestLeaks</span><span class="badge live">已公开</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">零售 · 美妆 · Retail &amp; E-Commerce</div></div><div><div class="k">发现时间</div><div class="v">2026-11-12 08:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">19 GB</div></div><div><div class="k">域名</div><div class="v mono">acme-retail.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>TestLeaks 于 11 月 12 日将阿克梅零售集团列入泄露站点，声称获取 19 GB 数据，涉及个人身份信息、客户姓名、电话号码、发票，索要 50 万美元。团伙称数据已公开。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">个人身份信息</span><span class="dtag">客户姓名</span><span class="dtag">电话号码</span><span class="dtag">发票</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Acme Retail Group operates retail and e-commerce stores in Hong Kong. Customer names, phone numbers and invoices are claimed. Our demand is $500,000 in BTC. Status: Not paid.</p></details>
+    <div class="exposure"><span class="chip">双源交叉 <b>Mallory（佐证） + RansomFeed + RansomLook + ransomware.live</b></span><span class="chip">Mallory 佐证 <b>ACMERETAIL-2026-11</b></span><span class="chip red">涉个人 PII 声明 <b>是</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/testleaks" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/TestLeaks" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://acme-retail.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">绿色建筑协会</span><span class="en-name">GreenBuild Society (iBeam example platform, www.example.hk)</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">TestLeaks</span><span class="badge ">待核实</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">科技 · 绿色建筑 · Architecture</div></div><div><div class="k">发现时间</div><div class="v">2026-11-14 09:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">example.hk</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>TestLeaks 于 11 月 14 日将绿色建筑协会列入泄露站点，声称获取 None 数据。站点未主张数据泄露。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">GreenBuild Society (iBeam example platform) is a Hong Kong non-profit promoting green building assessment. Member records are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/testleaks" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/TestLeaks" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://example.hk" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">中示例证券</span><span class="en-name">Sino Example Securities</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">DemoCrew</span><span class="badge listed">已挂出</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">金融服务 · Finance</div></div><div><div class="k">发现时间</div><div class="v">2026-11-13 10:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">sino-example-securities.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>DemoCrew 于 11 月 13 日将中示例证券列入泄露站点，声称获取 None 数据。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Sino Example Securities is a Hong Kong-based securities and investment firm. Client account records are claimed.</p></details>
+    <div class="exposure"><span class="chip">双源交叉 <b>RansomLook + ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/democrew" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/DemoCrew" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://sino-example-securities.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">皇冠示例投资</span><span class="en-name">Crown Example Investment Ltd</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">DemoCrew</span><span class="badge ">待核实</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">金融服务 · Investment</div></div><div><div class="k">发现时间</div><div class="v">2026-11-13 09:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">crown-example.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>DemoCrew 于 11 月 13 日将皇冠示例投资列入泄露站点，声称获取 None 数据。站点未主张数据泄露。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Crown Example Investment Ltd is a Hong Kong-listed investment holding company. Board documents are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/democrew" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/DemoCrew" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://crown-example.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">莱加西</span><span class="zh-badge translit" title="音译或推断名称，非官方工商名称">音译</span><span class="en-name">Legacy Co</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">DemoCrew</span><span class="badge listed">已挂出</span><span class="grade gD" title="待核实">D</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">其他</div></div><div><div class="k">发现时间</div><div class="v">2026-11-15 06:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">未披露</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>DemoCrew 于 11 月 15 日将莱加西列入泄露站点。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Legacy Co is a Hong Kong trading company. Order records are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>RansomLook</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/democrew" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/DemoCrew" target="_blank" rel="noopener">👥 组织页 · RansomLook</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="en-name">Harbour Example Holdings Limited</span><span class="zh-pending">待音译</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">TestLeaks</span><span class="badge listed">已挂出</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">其他</div></div><div><div class="k">发现时间</div><div class="v">2026-11-14 05:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">未披露</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>TestLeaks 于 11 月 14 日将 Harbour Example Holdings Limited列入泄露站点。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Harbour Example Holdings Limited is a Hong Kong-based logistics holding company. Shipment data is claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>RansomLook</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/testleaks" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/TestLeaks" target="_blank" rel="noopener">👥 组织页 · RansomLook</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="en-name">Kowloon Example Logistics Limited</span><span class="zh-pending">待音译</span></h3>
+      <span class="badge hk">中国香港</span><span class="badge group">DemoCrew</span><span class="badge listed">已挂出</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">其他 · Transport and Logistics</div></div><div><div class="k">发现时间</div><div class="v">2026-11-13 08:30 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">未披露</div></div><div><div class="k">域名</div><div class="v mono">kowloon-example.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>DemoCrew 于 11 月 13 日将 Kowloon Example Logistics Limited列入泄露站点，涉及合同。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">合同</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Fixture sample: shipment manifests and client contracts claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>RansomFeed</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/democrew" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/DemoCrew" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://kowloon-example.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div></section><section id="region-mo"><div class="sec-head"><span class="icon">📍</span><h2>中国澳门</h2><span class="count">1 条</span></div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="en-name">Macau Example Hotel</span><span class="zh-pending">待音译</span></h3>
+      <span class="badge mo">中国澳门</span><span class="badge group">DemoCrew</span><span class="badge listed">已挂出</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">酒店餐饮 · Hospitality</div></div><div><div class="k">发现时间</div><div class="v">2026-11-14 05:30 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">未披露</div></div><div><div class="k">域名</div><div class="v mono">macau-example-hotel.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>DemoCrew 于 11 月 14 日将 Macau Example Hotel列入泄露站点。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Fixture sample: guest records and booking system claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>RansomFeed</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/democrew" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/DemoCrew" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://macau-example-hotel.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div></section><section id="region-tw"><div class="sec-head"><span class="icon">📍</span><h2>台湾地区</h2><span class="count">3 条</span></div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">示例生物建筑设计</span><span class="en-name">BioDesign Formosana</span></h3>
+      <span class="badge tw">台湾地区</span><span class="badge group">MockTeam</span><span class="badge ">待核实</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">科技 · 绿色建筑 · Architecture</div></div><div><div class="k">发现时间</div><div class="v">2026-11-16 03:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">biodesign-formosana.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>MockTeam 于 11 月 16 日将示例生物建筑设计列入泄露站点，声称获取 None 数据。站点未主张数据泄露。（团伙单方声明，未经独立确认）</p></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">BioDesign Formosana is a bio-architecture firm specialising in green construction and architecture in Taiwan. Project files are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/mockteam" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/MockTeam" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://biodesign-formosana.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="en-name">Formosa Example Machinery Co., Ltd.</span><span class="zh-pending">待音译</span></h3>
+      <span class="badge tw">台湾地区</span><span class="badge group">SampleGang</span><span class="badge listed">已挂出</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">制造业 · Manufacturing</div></div><div><div class="k">发现时间</div><div class="v">2026-11-15 07:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">未披露</div></div><div><div class="k">域名</div><div class="v mono">formosa-example.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>SampleGang 于 11 月 15 日将 Formosa Example Machinery Co., Ltd.列入泄露站点，涉及供应商资料。目前仅挂牌，尚未见到数据样本。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">供应商资料</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Fixture sample: CAD drawings and supplier list claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>RansomFeed</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/samplegang" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/SampleGang" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://formosa-example.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <h3><span class="zh-name">示例机械工业</span><span class="en-name">Example Machine Industrial</span></h3>
+      <span class="badge tw">台湾地区</span><span class="badge group">SampleGang</span><span class="badge ">待核实</span><span class="grade gC" title="单源声明">C</span>
+    </div>
+    <div class="meta"><div><div class="k">行业</div><div class="v">制造业 · Manufacturing</div></div><div><div class="k">发现时间</div><div class="v">2026-11-15 02:00 UTC</div></div><div><div class="k">公开截止</div><div class="v">—</div></div><div><div class="k">数据量</div><div class="v">None</div></div><div><div class="k">域名</div><div class="v mono">example-machine.example</div></div></div>
+    <div class="zh-box"><div class="zh-label">中文提要 · 自动生成</div><p>SampleGang 于 11 月 15 日将示例机械工业列入泄露站点，声称获取 None 数据，涉及供应商资料。站点未主张数据泄露。（团伙单方声明，未经独立确认）</p><div class="dtags"><span class="dtag">供应商资料</span></div></div><details class="orig"><summary>原始声明（英文）</summary><p class="desc">Example Machine Industrial is a machine tool manufacturer in Taichung, Taiwan. CNC drawings and supplier lists are claimed.</p></details>
+    <div class="exposure"><span class="chip amber">单源 <b>ransomware.live</b></span></div>
+    <div class="links"><a href="https://www.ransomware.live/group/samplegang" target="_blank" rel="noopener">📊 组织页 · ransomware.live</a><a href="https://www.ransomlook.io/group/SampleGang" target="_blank" rel="noopener">👥 组织页 · RansomLook</a><a class="ghost" href="https://example-machine.example" target="_blank" rel="noopener">🌐 企业官网</a></div>
+    
+  </div></section>
+
+<section id="dedupe">
+  <div class="sec-head"><span class="icon">🧹</span><h2>去重与人工复核</h2>
+    <span class="count">输入 18 → 输出 15</span></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>逐条去重</h3>
+      <div class="kv"><b>进入去重</b><span>18 条（全部地区）</span></div>
+      <div class="kv"><b>合并记录</b><span>2 组主体（3 条帖子）</span></div>
+      <div class="kv"><b>规则</b><span>精确名 → 名称相似度 ≥ 0.90 → 同域名 → 匿名转实名</span></div>
+      <p class="desc">每条合并都写入 <code>data/dedupe.json</code>，保留双方 ID、来源与依据，
+      便于回溯“为什么少了一条”。全量合并 3 条帖子，
+      其中 3 条落在所选地区范围内。</p>
+    </div>
+    <div class="panel">
+      <h3>人工复核</h3>
+      <div class="kv"><b>待复核队列</b><span>8 条</span></div>
+      <div class="kv"><b>生效决定</b><span>3 条（排除 3，改地区 0）</span></div>
+      <div class="kv"><b>决定文件</b><span>config/review.json</span></div>
+      <p class="desc">队列按“国家字段冲突 / 仅关键词命中 / 名称打码 / 无描述 / 单源”打分排序，
+      写入 <code>data/review_queue.csv</code>。</p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">合并明细</h3>
+  <div class="table-wrap"><table><thead><tr><th>保留主体</th><th class="num">合并条数</th><th>被合并方来源</th><th>组织</th><th>依据</th><th class="num">相似度</th></tr></thead><tbody><tr><td>Acme Retail Group<span class="sub">ransomlook+ransomware.live</span></td><td class="num">2</td><td>ransomfeed+ransomlook</td><td>TestLeaks</td><td>exact</td><td class="num">1.00</td></tr><tr><td>Sino Example Securities<span class="sub">ransomware.live</span></td><td class="num">1</td><td>ransomlook</td><td>DemoCrew</td><td>exact</td><td class="num">1.00</td></tr></tbody></table></div>
+  <h3 style="margin-top:18px">复核决定</h3>
+  <div class="table-wrap"><table><thead><tr><th>主体</th><th>动作</th><th>地区</th><th>理由</th><th class="num">影响</th><th class="num">复核日</th></tr></thead><tbody><tr><td>Sample Star Industry Co., Ltd.</td><td>exclude</td><td>TH</td><td>示例：泰国纺织厂，源站误标 CN</td><td class="num">1</td><td class="num">2026-12-25</td></tr><tr><td>Demo Telecom Co., Ltd.</td><td>exclude</td><td>CA</td><td>示例：加拿大运营商，仅在上海设有子公司</td><td class="num">1</td><td class="num">2026-12-25</td></tr><tr><td>Siam Demo Technology (Thailand) Co., Ltd.</td><td>exclude</td><td>TH</td><td>示例：泰国工厂，主体不在台湾</td><td class="num">1</td><td class="num">2026-12-25</td></tr></tbody></table></div>
+  <h3 style="margin-top:18px">规则排除</h3><ul class="desc"><li>示例：新加坡工程公司（演示 overrides 优先级）（1 条）</li></ul>
+</section>
+<section id="groups">
+  <div class="sec-head"><span class="icon">👥</span><h2>本批涉及的勒索组织</h2><span class="count">4 个</span></div>
+  <div class="table-wrap"><table><thead><tr><th>组织</th><th>类型 / 特征</th><th>本批受害者</th></tr></thead><tbody><tr><td><b>DemoCrew</b><span class="sub">n=6</span></td><td>示例数据：虚构团伙 B</td><td>Example Capital Securities Co., Ltd.、Legacy Co、Sino Example Securities、Crown Example Investment Ltd、Kowloon Example Logistics Limited、Macau Example Hotel</td></tr><tr><td><b>TestLeaks</b><span class="sub">n=5</span></td><td>示例数据：虚构团伙 A</td><td>Fujian Example Electronics Co., Ltd.、Example Medical Laboratory (示例医学检验) / Sample Medical Group、GreenBuild Society (iBeam example platform, www.example.hk)、Harbour Example Holdings Limited、Acme Retail Group</td></tr><tr><td><b>SampleGang</b><span class="sub">n=3</span></td><td>示例数据：虚构团伙 C</td><td>Jiangsu Example Information Technology (江苏示例信息技术) / Demo JV、Formosa Example Machinery Co., Ltd.、Example Machine Industrial</td></tr><tr><td><b>MockTeam</b><span class="sub">n=1</span></td><td>示例数据：虚构团伙 D</td><td>BioDesign Formosana</td></tr></tbody></table></div>
+</section>
+
+<section id="method">
+  <div class="sec-head"><span class="icon">🔍</span><h2>方法与口径</h2>
+    <span class="count">多源交叉 · 限速采集 · 分层缓存</span></div>
+  <div class="method">
+    <div class="box"><h3>① 采集</h3>
+      <p>ransomware.live 月度/国家接口、RansomLook 组织页、RansomFeed 国家接口并行采集（各主机独立限速：
+      ransomware.live 65 秒/请求，RansomFeed 5 次/60 秒）；Mallory 公开页仅作辅助佐证。
+      成功且校验通过的响应缓存 30 分钟，同窗口复跑不联网；失败响应标记 stale 并强制重抓。</p>
+      <ul><li>不访问 .onion，不下载样本</li><li>页面过小或非列表 JSON 视为抓取失败</li></ul>
+    </div>
+    <div class="box"><h3>② 地区判定</h3>
+      <p>人工规则 overrides → 来源 country 字段 → 域名 TLD → 描述关键词，逐级降权；
+      判定来源写入 <code>region_source</code>，供复核阶段打分。四地区桶（中国大陆/中国香港/中国澳门/台湾地区）各自独立统计。</p>
+      <ul><li>只看描述前 400 字符，避免“客户分布”误伤</li><li>HK/MO/TW 词优先于通用中国关键词</li></ul>
+    </div>
+    <div class="box"><h3>③ 去重与汉化</h3>
+      <p>精确名 → 相似度 ≥ 0.90 → 同域名 → 匿名编号转实名；合并保留信息更全的一条，
+      并合并 sources / aliases / 状态。企业中文名核实优先；未核实到的以普通话拼音音译并标注「音译」徽标。</p>
+      <ul><li>“… leaks”“… - 700+ GB”等标题噪声先归一化</li><li>同组不同公司不做包含式合并</li></ul>
+    </div>
+    <div class="box"><h3>④ 复核与渲染</h3>
+      <p>高风险条目进入 review 队列；<code>config/review.json</code> 的决定在渲染前生效，
+      每条必须带理由与日期，并原样展示在本页。趋势基线按用户确认的窗口解析（历史快照 / 本地切片 / 补抓）。</p>
+      <ul><li>自包含 HTML，可离线打开与打印</li><li>所有条目均为团伙声明，除 A 级外未经确认</li></ul>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="legend">
+    <span>数据源：ransomware.live + RansomLook + RansomFeed + Mallory（佐证）</span><span>·</span>
+    <span>统计窗口：2026-11-10 → 2026-11-17（UTC）</span><span>·</span>
+    <span>口径：中国大陆 / 中国香港 / 中国澳门 / 台湾地区 分列</span><span>·</span>
+    <span>可信度：A 企业确认 / B 双源 / C 单源 / D 待核</span>
+  </div>
+  <p style="margin-top:10px">本页仅索引犯罪团伙公开发布的勒索声明与平台已抓取的截图，不获取、不转存、不传播任何被盗数据。所有“受害者”均为团伙单方面主张，未经独立确认；涉及具体企业时请以企业公告、监管披露或授权 IR 结论为准。</p>
+</footer>
+</div>
+</body>
+</html>
